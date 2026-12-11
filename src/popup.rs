@@ -302,7 +302,7 @@ impl Popup {
                 }
                 let (label, color) = match item {
                     Item::Note(_, s) => (s.clone(), rgb(0x20, 0x20, 0x20)),
-                    Item::Create(s) => (format!("+ Criar nota «{s}»"), rgb(0x1A, 0x5F, 0xB4)),
+                    Item::Create(s) => (format!("+ Create note \"{s}\""), rgb(0x1A, 0x5F, 0xB4)),
                 };
                 SetTextColor(hdc, color);
                 let mut tr = rect(px(10, dpi), y, rc.right - px(8, dpi), y + row);

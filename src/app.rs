@@ -237,7 +237,7 @@ impl App {
             nid.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
             nid.uCallbackMessage = WM_APP_TRAY;
             nid.hIcon = self.icon_small;
-            let tip = u16s("Sticky Frog — notas");
+            let tip = u16s("Sticky Frog");
             nid.szTip[..tip.len()].copy_from_slice(&tip);
             Shell_NotifyIconW(msg, &nid);
         }
@@ -261,7 +261,7 @@ impl App {
                 ids.push(*id);
             }
             if ids.is_empty() {
-                let l = wide("(sem notas)");
+                let l = wide("(no notes)");
                 AppendMenuW(m, MF_STRING | MF_GRAYED, 0, l.as_ptr());
             }
             (m, ids)
@@ -275,20 +275,20 @@ impl App {
                 let w = wide(s);
                 AppendMenuW(m, MF_STRING | flags, id, w.as_ptr());
             };
-            add(CMD_NEW, "Nova nota\tCtrl+N", 0);
-            add(CMD_SHOW_ALL, "Mostrar notas abertas", 0);
+            add(CMD_NEW, "New note\tCtrl+N", 0);
+            add(CMD_SHOW_ALL, "Show open notes", 0);
             let (sub, ids) = self.notes_submenu();
-            let l = wide("Abrir nota");
+            let l = wide("Open note");
             AppendMenuW(m, MF_POPUP, sub as usize, l.as_ptr());
             AppendMenuW(m, MF_SEPARATOR, 0, null());
             add(
                 CMD_AUTOSTART,
-                "Iniciar com o Windows",
+                "Start with Windows",
                 if autostart_enabled() { MF_CHECKED } else { 0 },
             );
-            add(CMD_SHORTCUTS, "Atalhos de teclado", 0);
+            add(CMD_SHORTCUTS, "Keyboard shortcuts", 0);
             AppendMenuW(m, MF_SEPARATOR, 0, null());
-            add(CMD_QUIT, "Sair", 0);
+            add(CMD_QUIT, "Exit", 0);
             let mut p = POINT { x: 0, y: 0 };
             GetCursorPos(&mut p);
             SetForegroundWindow(self.host);
@@ -319,38 +319,38 @@ impl App {
 }
 
 pub fn show_shortcuts(owner: HWND) {
-    let text = "FORMATAÇÃO\n\
-Ctrl+B  Negrito\n\
-Ctrl+I  Itálico\n\
-Ctrl+U  Sublinhado\n\
-Ctrl+T  ou  Ctrl+Shift+X  Riscado\n\
-Ctrl++  /  Ctrl+-  Aumentar / diminuir a letra\n\
-Ctrl+Shift+L  ou  Ctrl+Shift+8  Lista com marcas\n\
-Ctrl+Shift+7  Lista numerada\n\
-Ctrl+Shift+9  Checkbox (clique no ☐ para marcar)\n\
-Ctrl+Shift+I  Inserir imagem   ·   Ctrl+V  cola imagens\n\
-Win+.  Emojis\n\
+    let text = "FORMATTING\n\
+Ctrl+B  Bold\n\
+Ctrl+I  Italic\n\
+Ctrl+U  Underline\n\
+Ctrl+T  or  Ctrl+Shift+X  Strikethrough\n\
+Ctrl++  /  Ctrl+-  Bigger / smaller text\n\
+Ctrl+Shift+L  or  Ctrl+Shift+8  Bulleted list\n\
+Ctrl+Shift+7  Numbered list\n\
+Ctrl+Shift+9  Checkbox (click the ☐ to tick it)\n\
+Ctrl+Shift+I  Insert image   ·   Ctrl+V  pastes images\n\
+Win+.  Emoji\n\
 \n\
-ESTILO EDITOR DE CÓDIGO\n\
-Tab / Shift+Tab  Indentar / desindentar (também com várias linhas)\n\
-Ctrl+]  /  Ctrl+[  Indentar / desindentar\n\
-Enter  Mantém a indentação, continua listas e checkboxes\n\
-Alt+↑ / Alt+↓  Mover linha\n\
-Shift+Alt+↑ / ↓  Duplicar linha\n\
-Ctrl+Shift+K  Apagar linha\n\
-Ctrl+L  Selecionar linha\n\
-Ctrl+Enter / Ctrl+Shift+Enter  Nova linha abaixo / acima\n\
+CODE-EDITOR STYLE\n\
+Tab / Shift+Tab  Indent / outdent (also on several lines)\n\
+Ctrl+]  /  Ctrl+[  Indent / outdent\n\
+Enter  Keeps indentation, continues lists and checkboxes\n\
+Alt+↑ / Alt+↓  Move line\n\
+Shift+Alt+↑ / ↓  Duplicate line\n\
+Ctrl+Shift+K  Delete line\n\
+Ctrl+L  Select line\n\
+Ctrl+Enter / Ctrl+Shift+Enter  New line below / above\n\
 \n\
-ESCRITA RÁPIDA (no início da linha)\n\
-\"- \" ou \"* \"  lista  ·  \"1. \"  numerada  ·  \"[] \"  checkbox\n\
-/nome  Link para outra nota (↑↓ e Enter para escolher)\n\
+QUICK TYPING (at the start of a line)\n\
+\"- \" or \"* \"  bullets  ·  \"1. \"  numbers  ·  \"[] \"  checkbox\n\
+/name  Link to another note (↑↓ and Enter to pick)\n\
 \n\
-NOTAS\n\
-Ctrl+N  Nova nota  ·  Ctrl+W  Fechar  ·  Ctrl+S  Gravar já\n\
-F2 ou duplo clique no título  Mudar o nome\n\
-Ctrl+Shift+T  Sempre visível (on top)";
+NOTES\n\
+Ctrl+N  New note  ·  Ctrl+W  Close  ·  Ctrl+S  Save now\n\
+F2 or double-click the title  Rename\n\
+Ctrl+Shift+T  Always on top";
     let t = wide(text);
-    let c = wide("Atalhos de teclado");
+    let c = wide("Keyboard shortcuts");
     unsafe {
         MessageBoxW(owner, t.as_ptr(), c.as_ptr(), MB_OK | MB_ICONINFORMATION);
     }
@@ -547,7 +547,7 @@ pub fn run() {
 
         let dll = wide("msftedit.dll");
         if LoadLibraryW(dll.as_ptr()).is_null() {
-            let t = wide("Não foi possível carregar o msftedit.dll (RichEdit).");
+            let t = wide("Could not load msftedit.dll (RichEdit).");
             MessageBoxW(null_mut(), t.as_ptr(), null(), MB_ICONERROR);
             return;
         }

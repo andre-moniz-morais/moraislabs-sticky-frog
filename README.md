@@ -62,13 +62,11 @@ So I built the sticky notes app I actually wanted: small, fast, and driven by th
    **[latest release](https://github.com/andre-moniz-morais/moraislabs-sticky-frog/releases/latest)**.
 2. Put it anywhere you like (for example `%LOCALAPPDATA%\Programs\StickyFrog`) and run it.
    There's no installer and it doesn't need admin rights.
-3. Optional: right-click the frog in the tray and choose **Iniciar com o Windows** (start with Windows).
+3. Optional: right-click the frog in the tray and choose **Start with Windows**.
 
 > **Windows SmartScreen:** the executable isn't code-signed yet, so Windows may show
 > *"Windows protected your PC"*. Click **More info → Run anyway**. Every release ships a
 > `.sha256` file if you want to verify the download.
-
-> **Language:** the interface (menus and dialogs) is currently in Portuguese (pt-PT).
 
 Requires Windows 10 or 11 (64-bit).
 

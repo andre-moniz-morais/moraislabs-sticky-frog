@@ -718,7 +718,7 @@ pub fn insert_image(h: HWND, data: &[u8], w_px: u32, h_px: u32, max_w_px: u32) -
             return false;
         }
         let himetric = |v: f64| (v * 2540.0 / 96.0).round() as i32;
-        let alt = crate::util::wide("imagem");
+        let alt = crate::util::wide("image");
         let params = RICHEDIT_IMAGE_PARAMETERS {
             xWidth: himetric(w),
             yHeight: himetric(hh),
@@ -1069,19 +1069,19 @@ mod tests {
 
     #[test]
     fn markers() {
-        let t = w("\t☐ comprar pão\r☑ feito\r☐");
+        let t = w("\t☐ buy bread\r☑ done\r☐");
         assert_eq!(marker_at(&t, 0), Some((1, false)));
-        assert_eq!(marker_at(&t, 15), Some((15, true)));
-        assert_eq!(marker_at(&t, 23), None);
+        assert_eq!(marker_at(&t, 13), Some((13, true)));
+        assert_eq!(marker_at(&t, 20), None);
     }
 
     #[test]
     fn bullets() {
-        let t = w("• um\r\t• dois\r☐ três\r•sem espaço");
+        let t = w("• one\r\t• two\r☐ six\r•no space");
         assert_eq!(bullet_at(&t, 0), Some(0));
-        assert_eq!(any_marker_at(&t, 5), Some((6, Mark::Bullet)));
+        assert_eq!(any_marker_at(&t, 6), Some((7, Mark::Bullet)));
         assert_eq!(any_marker_at(&t, 13), Some((13, Mark::Box)));
-        assert_eq!(any_marker_at(&t, 20), None);
+        assert_eq!(any_marker_at(&t, 19), None);
     }
 
     #[test]
@@ -1109,14 +1109,14 @@ mod tests {
 
     #[test]
     fn links() {
-        let mut t = w("ver ");
+        let mut t = w("see ");
         t.extend(link_marker(12));
-        t.extend(w("lista-compras e mais"));
+        t.extend(w("shopping-list and more"));
         let l = find_links(&t);
         assert_eq!(l.len(), 1);
         let (ms, vs, ve, id) = l[0];
         assert_eq!((ms, id), (4, 12));
-        assert_eq!(String::from_utf16_lossy(&t[vs..ve]), "lista-compras");
+        assert_eq!(String::from_utf16_lossy(&t[vs..ve]), "shopping-list");
         // click in the middle of the name
         let (s, _) = slug_span(&t, vs + 3).unwrap();
         assert_eq!(link_id_before(&t, s), Some(12));

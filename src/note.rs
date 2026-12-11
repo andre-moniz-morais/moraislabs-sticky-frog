@@ -53,77 +53,77 @@ pub struct Theme {
 /// Indices are stored in notes.json: new colours always go at the end.
 pub const THEMES: [Theme; 11] = [
     Theme {
-        name: "Amarelo",
+        name: "Yellow",
         bg: rgb(0xFF, 0xF7, 0xD1),
         bar: rgb(0xFF, 0xEB, 0x99),
         text: rgb(0x20, 0x20, 0x20),
         dark: false,
     },
     Theme {
-        name: "Verde",
+        name: "Green",
         bg: rgb(0xE4, 0xF9, 0xE0),
         bar: rgb(0xC5, 0xEF, 0xBC),
         text: rgb(0x20, 0x20, 0x20),
         dark: false,
     },
     Theme {
-        name: "Rosa",
+        name: "Pink",
         bg: rgb(0xFF, 0xE4, 0xF1),
         bar: rgb(0xFF, 0xC8, 0xE2),
         text: rgb(0x20, 0x20, 0x20),
         dark: false,
     },
     Theme {
-        name: "Roxo",
+        name: "Purple",
         bg: rgb(0xF2, 0xE6, 0xFF),
         bar: rgb(0xE0, 0xCA, 0xFF),
         text: rgb(0x20, 0x20, 0x20),
         dark: false,
     },
     Theme {
-        name: "Azul",
+        name: "Blue",
         bg: rgb(0xE2, 0xF1, 0xFF),
         bar: rgb(0xC6, 0xE4, 0xFF),
         text: rgb(0x20, 0x20, 0x20),
         dark: false,
     },
     Theme {
-        name: "Cinzento",
+        name: "Gray",
         bg: rgb(0xF3, 0xF2, 0xF1),
         bar: rgb(0xDF, 0xDE, 0xDC),
         text: rgb(0x20, 0x20, 0x20),
         dark: false,
     },
     Theme {
-        name: "Carvão",
+        name: "Charcoal",
         bg: rgb(0x3A, 0x3A, 0x3A),
         bar: rgb(0x2A, 0x2A, 0x2A),
         text: rgb(0xF2, 0xF2, 0xF2),
         dark: true,
     },
     Theme {
-        name: "Laranja",
+        name: "Orange",
         bg: rgb(0xFF, 0xE9, 0xD6),
         bar: rgb(0xFF, 0xD0, 0xA8),
         text: rgb(0x20, 0x20, 0x20),
         dark: false,
     },
     Theme {
-        name: "Turquesa",
+        name: "Teal",
         bg: rgb(0xDD, 0xF6, 0xF3),
         bar: rgb(0xB5, 0xEA, 0xE3),
         text: rgb(0x20, 0x20, 0x20),
         dark: false,
     },
     Theme {
-        name: "Areia",
+        name: "Sand",
         bg: rgb(0xF6, 0xEF, 0xDF),
         bar: rgb(0xE8, 0xDC, 0xBE),
         text: rgb(0x20, 0x20, 0x20),
         dark: false,
     },
     Theme {
-        name: "Azul-noite",
+        name: "Midnight",
         bg: rgb(0x24, 0x30, 0x49),
         bar: rgb(0x18, 0x21, 0x3A),
         text: rgb(0xEE, 0xF2, 0xFF),
@@ -766,23 +766,23 @@ impl NoteWin {
                 let w = wide(s);
                 AppendMenuW(m, MF_STRING | flags, id, w.as_ptr());
             };
-            add(CMD_NEW, "Nova nota\tCtrl+N", 0);
-            add(CMD_RENAME, "Mudar o nome…\tF2", 0);
+            add(CMD_NEW, "New note\tCtrl+N", 0);
+            add(CMD_RENAME, "Rename…\tF2", 0);
             add(
                 CMD_PIN,
-                "Sempre visível\tCtrl+Shift+T",
+                "Always on top\tCtrl+Shift+T",
                 if self.topmost() { MF_CHECKED } else { 0 },
             );
             let colors = self.colors_submenu();
-            let l = wide("Cor");
+            let l = wide("Color");
             AppendMenuW(m, MF_POPUP, colors as usize, l.as_ptr());
             let (notes, ids) = a.notes_submenu();
-            let l2 = wide("Abrir nota");
+            let l2 = wide("Open note");
             AppendMenuW(m, MF_POPUP, notes as usize, l2.as_ptr());
             AppendMenuW(m, MF_SEPARATOR, 0, null());
-            add(CMD_SHORTCUTS, "Atalhos de teclado", 0);
+            add(CMD_SHORTCUTS, "Keyboard shortcuts", 0);
             AppendMenuW(m, MF_SEPARATOR, 0, null());
-            add(CMD_DELETE, "Apagar nota…", 0);
+            add(CMD_DELETE, "Delete note…", 0);
             let cmd = TrackPopupMenu(m, TPM_RETURNCMD, p.x, p.y, 0, self.hwnd, null()) as usize;
             DestroyMenu(m);
             match cmd {
@@ -883,17 +883,16 @@ impl NoteWin {
             None => false,
         };
         if !ok {
-            let t = wide("Não foi possível inserir a imagem (formatos: PNG, JPEG, GIF, BMP; requer Windows 8 ou mais recente).");
-            let c = wide("Imagem");
+            let t = wide("Could not insert the image (supported formats: PNG, JPEG, GIF, BMP; requires Windows 8 or later).");
+            let c = wide("Image");
             unsafe { MessageBoxW(self.hwnd, t.as_ptr(), c.as_ptr(), MB_OK | MB_ICONWARNING) };
         }
     }
 
     fn insert_image_dialog(&mut self) {
         let mut file = vec![0u16; 1024];
-        let filter: Vec<u16> =
-            u16s("Imagens\0*.png;*.jpg;*.jpeg;*.gif;*.bmp\0Todos os ficheiros\0*.*\0\0");
-        let title = wide("Inserir imagem");
+        let filter: Vec<u16> = u16s("Images\0*.png;*.jpg;*.jpeg;*.gif;*.bmp\0All files\0*.*\0\0");
+        let title = wide("Insert image");
         unsafe {
             let mut ofn: OPENFILENAMEW = std::mem::zeroed();
             ofn.lStructSize = std::mem::size_of::<OPENFILENAMEW>() as u32;
@@ -1004,17 +1003,17 @@ impl NoteWin {
                 );
             };
             let sel = a != b;
-            add(1, "Cortar\tCtrl+X", sel);
-            add(2, "Copiar\tCtrl+C", sel);
-            add(3, "Colar\tCtrl+V", true);
-            add(4, "Colar sem formatação\tCtrl+Shift+V", true);
+            add(1, "Cut\tCtrl+X", sel);
+            add(2, "Copy\tCtrl+C", sel);
+            add(3, "Paste\tCtrl+V", true);
+            add(4, "Paste as plain text\tCtrl+Shift+V", true);
             AppendMenuW(m, MF_SEPARATOR, 0, null());
-            add(5, "Inserir imagem…\tCtrl+Shift+I", true);
+            add(5, "Insert image…\tCtrl+Shift+I", true);
             add(6, "Checkbox\tCtrl+Shift+9", true);
-            add(8, "Aumentar letra\tCtrl++", true);
-            add(9, "Diminuir letra\tCtrl+-", true);
+            add(8, "Bigger text\tCtrl++", true);
+            add(9, "Smaller text\tCtrl+-", true);
             AppendMenuW(m, MF_SEPARATOR, 0, null());
-            add(7, "Selecionar tudo\tCtrl+A", true);
+            add(7, "Select all\tCtrl+A", true);
             let cmd = TrackPopupMenu(
                 m,
                 TPM_RETURNCMD | TPM_RIGHTBUTTON,
@@ -1065,7 +1064,7 @@ impl NoteWin {
         if app().store.meta(id).is_some() {
             app().open_note(id);
         } else {
-            let t = wide("A nota deste link já não existe.");
+            let t = wide("The note this link points to no longer exists.");
             let c = wide("Link");
             unsafe {
                 MessageBoxW(
@@ -1086,7 +1085,7 @@ impl NoteWin {
                     Some(Ok(id)) => self.open_link_target(id),
                     Some(Err(url)) => app::open_url(&url),
                     _ => {
-                        let t = wide("A nota deste link já não existe.");
+                        let t = wide("The note this link points to no longer exists.");
                         let c = wide("Link");
                         unsafe {
                             MessageBoxW(
@@ -1363,9 +1362,9 @@ pub fn delete_note(id: u64) {
     let hwnd = n.hwnd;
     let slug = a.store.meta(id).map(|m| m.slug.clone()).unwrap_or_default();
     let t = wide(&format!(
-        "Apagar a nota «{slug}»?\n\nEsta ação não pode ser anulada."
+        "Delete the note \"{slug}\"?\n\nThis cannot be undone."
     ));
-    let c = wide("Apagar nota");
+    let c = wide("Delete note");
     unsafe {
         if MessageBoxW(
             hwnd,

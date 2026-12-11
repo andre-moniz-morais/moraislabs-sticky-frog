@@ -167,7 +167,7 @@ impl Store {
 
     pub fn unique_slug(&self, base: &str, except: u64) -> String {
         let base = if base.is_empty() {
-            "nota".to_string()
+            "note".to_string()
         } else {
             base.to_string()
         };
@@ -186,7 +186,7 @@ impl Store {
         let wanted = slug
             .map(slugify)
             .filter(|s| !s.is_empty())
-            .unwrap_or_else(|| format!("nota-{id}"));
+            .unwrap_or_else(|| format!("note-{id}"));
         let slug = self.unique_slug(&wanted, id);
         self.index.aliases.remove(&slug);
         let now = crate::util::now_secs();
@@ -246,9 +246,9 @@ mod tests {
 
     #[test]
     fn slugs() {
-        assert_eq!(slugify("  Lista de Compras "), "lista-de-compras");
-        assert_eq!(slugify("Ideias / Projeto X!"), "ideias-projeto-x");
-        assert_eq!(slugify("Coração--ação"), "coração-ação");
+        assert_eq!(slugify("  Shopping List "), "shopping-list");
+        assert_eq!(slugify("Ideas / Project X!"), "ideas-project-x");
+        assert_eq!(slugify("Café--Crème"), "café-crème");
         assert_eq!(slugify("---"), "");
     }
 }
