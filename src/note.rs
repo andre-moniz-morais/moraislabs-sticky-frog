@@ -262,7 +262,10 @@ pub fn create_window(id: u64) {
         }
         let cls = wide(CLASS);
         let title = wide(&meta.slug);
-        let ex = if meta.topmost { WS_EX_TOPMOST } else { 0 };
+        // Each note is a top-level window with no owner, so activating one brings only
+        // that note to the front. (Notes owned by the shared host window were moved in the
+        // z-order as a group.) WS_EX_TOOLWINDOW keeps them off the taskbar, as before.
+        let ex = WS_EX_TOOLWINDOW | if meta.topmost { WS_EX_TOPMOST } else { 0 };
         let hwnd = CreateWindowExW(
             ex,
             cls.as_ptr(),
@@ -272,7 +275,7 @@ pub fn create_window(id: u64) {
             y,
             w,
             h,
-            a.host,
+            null_mut(),
             null_mut(),
             a.hinst,
             np as *const c_void,
